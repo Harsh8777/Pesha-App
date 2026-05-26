@@ -1,0 +1,277 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../shared/providers/auth_provider.dart';
+import 'route_names.dart';
+
+/// Global navigator key for GoRouter.
+final _rootNavigatorKey = GlobalKey<NavigatorState>();
+
+/// Shell navigator key for the main scaffold.
+final _shellNavigatorKey = GlobalKey<NavigatorState>();
+
+/// GoRouter provider for the Pesha application.
+///
+/// Configures all routes with authentication guards, redirects,
+/// and nested navigation for the shell scaffold.
+final appRouterProvider = Provider<GoRouter>((ref) {
+  final authState = ref.watch(authStateProvider);
+
+  return GoRouter(
+    navigatorKey: _rootNavigatorKey,
+    initialLocation: RouteNames.dashboardPath,
+    debugLogDiagnostics: true,
+    redirect: (context, state) {
+      final isAuthenticated = authState.isAuthenticated;
+      final isAuthRoute = state.matchedLocation == RouteNames.loginPath ||
+          state.matchedLocation == RouteNames.registerPath ||
+          state.matchedLocation == RouteNames.forgotPasswordPath ||
+          state.matchedLocation == RouteNames.onboardingPath;
+
+      // If not authenticated and not on auth route, redirect to login
+      if (!isAuthenticated && !isAuthRoute) {
+        return RouteNames.loginPath;
+      }
+
+      // If authenticated and on auth route, redirect to dashboard
+      if (isAuthenticated && isAuthRoute) {
+        return RouteNames.dashboardPath;
+      }
+
+      return null;
+    },
+    routes: [
+      // ─── Auth Routes (no shell) ─────────────────────────────────────────
+      GoRoute(
+        path: RouteNames.loginPath,
+        name: RouteNames.login,
+        builder: (context, state) => const _PlaceholderPage(title: 'Login'),
+      ),
+      GoRoute(
+        path: RouteNames.registerPath,
+        name: RouteNames.register,
+        builder: (context, state) =>
+            const _PlaceholderPage(title: 'Register'),
+      ),
+      GoRoute(
+        path: RouteNames.forgotPasswordPath,
+        name: RouteNames.forgotPassword,
+        builder: (context, state) =>
+            const _PlaceholderPage(title: 'Forgot Password'),
+      ),
+      GoRoute(
+        path: RouteNames.onboardingPath,
+        name: RouteNames.onboarding,
+        builder: (context, state) =>
+            const _PlaceholderPage(title: 'Onboarding'),
+      ),
+
+      // ─── Main Shell (authenticated routes) ──────────────────────────────
+      ShellRoute(
+        navigatorKey: _shellNavigatorKey,
+        builder: (context, state, child) => _ShellScaffold(child: child),
+        routes: [
+          // Dashboard
+          GoRoute(
+            path: RouteNames.dashboardPath,
+            name: RouteNames.dashboard,
+            builder: (context, state) =>
+                const _PlaceholderPage(title: 'Dashboard'),
+          ),
+
+          // Compliance
+          GoRoute(
+            path: RouteNames.compliancePath,
+            name: RouteNames.compliance,
+            builder: (context, state) =>
+                const _PlaceholderPage(title: 'Compliance'),
+            routes: [
+              GoRoute(
+                path: RouteNames.complianceDetailPath,
+                name: RouteNames.complianceDetail,
+                builder: (context, state) => _PlaceholderPage(
+                  title: 'Compliance Detail: ${state.pathParameters['id']}',
+                ),
+              ),
+              GoRoute(
+                path: RouteNames.complianceChecklistPath,
+                name: RouteNames.complianceChecklist,
+                builder: (context, state) => _PlaceholderPage(
+                  title: 'Checklist: ${state.pathParameters['id']}',
+                ),
+              ),
+            ],
+          ),
+
+          // Services
+          GoRoute(
+            path: RouteNames.servicesPath,
+            name: RouteNames.services,
+            builder: (context, state) =>
+                const _PlaceholderPage(title: 'Services'),
+            routes: [
+              GoRoute(
+                path: RouteNames.serviceDetailPath,
+                name: RouteNames.serviceDetail,
+                builder: (context, state) => _PlaceholderPage(
+                  title: 'Service: ${state.pathParameters['id']}',
+                ),
+              ),
+              GoRoute(
+                path: RouteNames.serviceRequestPath,
+                name: RouteNames.serviceRequest,
+                builder: (context, state) => _PlaceholderPage(
+                  title: 'Request Service: ${state.pathParameters['id']}',
+                ),
+              ),
+            ],
+          ),
+
+          // Documents
+          GoRoute(
+            path: RouteNames.documentsPath,
+            name: RouteNames.documents,
+            builder: (context, state) =>
+                const _PlaceholderPage(title: 'Documents'),
+            routes: [
+              GoRoute(
+                path: RouteNames.documentDetailPath,
+                name: RouteNames.documentDetail,
+                builder: (context, state) => _PlaceholderPage(
+                  title: 'Document: ${state.pathParameters['id']}',
+                ),
+              ),
+              GoRoute(
+                path: RouteNames.documentUploadPath,
+                name: RouteNames.documentUpload,
+                builder: (context, state) =>
+                    const _PlaceholderPage(title: 'Upload Document'),
+              ),
+            ],
+          ),
+
+          // Chat
+          GoRoute(
+            path: RouteNames.chatPath,
+            name: RouteNames.chat,
+            builder: (context, state) =>
+                const _PlaceholderPage(title: 'Chat'),
+            routes: [
+              GoRoute(
+                path: RouteNames.chatConversationPath,
+                name: RouteNames.chatConversation,
+                builder: (context, state) => _PlaceholderPage(
+                  title: 'Conversation: ${state.pathParameters['id']}',
+                ),
+              ),
+            ],
+          ),
+
+          // Billing
+          GoRoute(
+            path: RouteNames.billingPath,
+            name: RouteNames.billing,
+            builder: (context, state) =>
+                const _PlaceholderPage(title: 'Billing'),
+            routes: [
+              GoRoute(
+                path: RouteNames.billingHistoryPath,
+                name: RouteNames.billingHistory,
+                builder: (context, state) =>
+                    const _PlaceholderPage(title: 'Billing History'),
+              ),
+              GoRoute(
+                path: RouteNames.billingPlanPath,
+                name: RouteNames.billingPlan,
+                builder: (context, state) =>
+                    const _PlaceholderPage(title: 'Subscription Plan'),
+              ),
+            ],
+          ),
+
+          // Admin
+          GoRoute(
+            path: RouteNames.adminPath,
+            name: RouteNames.admin,
+            builder: (context, state) =>
+                const _PlaceholderPage(title: 'Admin'),
+            routes: [
+              GoRoute(
+                path: RouteNames.adminUsersPath,
+                name: RouteNames.adminUsers,
+                builder: (context, state) =>
+                    const _PlaceholderPage(title: 'User Management'),
+              ),
+              GoRoute(
+                path: RouteNames.adminSettingsPath,
+                name: RouteNames.adminSettings,
+                builder: (context, state) =>
+                    const _PlaceholderPage(title: 'Admin Settings'),
+              ),
+            ],
+          ),
+
+          // AI Assistant
+          GoRoute(
+            path: RouteNames.aiAssistantPath,
+            name: RouteNames.aiAssistant,
+            builder: (context, state) =>
+                const _PlaceholderPage(title: 'AI Assistant'),
+          ),
+
+          // Profile
+          GoRoute(
+            path: RouteNames.profilePath,
+            name: RouteNames.profile,
+            builder: (context, state) =>
+                const _PlaceholderPage(title: 'Profile'),
+          ),
+
+          // Settings
+          GoRoute(
+            path: RouteNames.settingsPath,
+            name: RouteNames.settings,
+            builder: (context, state) =>
+                const _PlaceholderPage(title: 'Settings'),
+          ),
+        ],
+      ),
+    ],
+    errorBuilder: (context, state) => _PlaceholderPage(
+      title: '404 - Page Not Found',
+    ),
+  );
+});
+
+/// Temporary shell scaffold placeholder.
+/// This will be replaced by PeshaScaffold in the shared widgets.
+class _ShellScaffold extends StatelessWidget {
+  const _ShellScaffold({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(body: child);
+  }
+}
+
+/// Placeholder page widget used until feature modules are implemented.
+class _PlaceholderPage extends StatelessWidget {
+  const _PlaceholderPage({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Text(
+          title,
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
+      ),
+    );
+  }
+}

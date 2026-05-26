@@ -1,0 +1,45 @@
+{
+  "id": "FEAT-004",
+  "type": "feat",
+  "description": "Build the Compliance Calendar module with calendar view, list view, filters, priority colors, smart alerts, and the Service Marketplace with service cards, pricing, progress tracker, and document upload UI.",
+  "status": "pending",
+  "steps": [
+    "Create lib/features/compliance/presentation/screens/compliance_calendar_screen.dart - main screen with toggle between calendar and list views, filter chips",
+    "Create lib/features/compliance/presentation/widgets/calendar_view.dart - monthly calendar with colored dots for compliance due dates (red=overdue, amber=upcoming, green=completed)",
+    "Create lib/features/compliance/presentation/widgets/compliance_list_view.dart - filterable list of compliance items grouped by month",
+    "Create lib/features/compliance/presentation/widgets/compliance_item_card.dart - individual compliance card with type icon, due date, status badge, actions",
+    "Create lib/features/compliance/presentation/widgets/compliance_filter_bar.dart - filter by type (GST, ROC, IT, TDS), status, date range",
+    "Create lib/features/compliance/presentation/widgets/smart_alert_banner.dart - prominent alert for critical upcoming deadlines",
+    "Create lib/features/compliance/presentation/screens/compliance_detail_screen.dart - detailed view of a compliance item with history, documents, notes",
+    "Create lib/features/compliance/data/repositories/compliance_repository.dart - compliance data repository with mock filings data",
+    "Create lib/features/compliance/domain/providers/compliance_providers.dart - Riverpod providers for compliance state, filters",
+    "Create lib/features/services/presentation/screens/service_marketplace_screen.dart - grid/list of available services with search, category filters",
+    "Create lib/features/services/presentation/screens/service_detail_screen.dart - service detail with pricing tiers, timeline, requirements checklist, apply button",
+    "Create lib/features/services/presentation/screens/service_application_screen.dart - multi-step application form with document upload",
+    "Create lib/features/services/presentation/widgets/service_card.dart - premium card with service icon, name, price range, popularity badge",
+    "Create lib/features/services/presentation/widgets/pricing_table.dart - comparison pricing for service tiers",
+    "Create lib/features/services/presentation/widgets/progress_tracker.dart - horizontal stepper showing application progress",
+    "Create lib/features/services/presentation/widgets/requirement_checklist.dart - interactive checklist of required documents",
+    "Create lib/features/services/presentation/widgets/service_category_chip.dart - category filter chips",
+    "Create lib/features/services/data/repositories/service_repository.dart - service data with mock services (registration, GST, trademark, etc.)",
+    "Create lib/features/services/domain/providers/service_providers.dart - Riverpod providers for services state",
+    "Create lib/features/services/domain/models/service_application_model.dart - service application state model"
+  ],
+  "acceptance_criteria": [
+    "Calendar view shows compliance dates with color-coded priority dots",
+    "List view groups compliances by month with proper filtering",
+    "Filter bar allows filtering by compliance type and status",
+    "Service marketplace displays all service categories with search",
+    "Service detail screen shows pricing, timeline, and requirements",
+    "Progress tracker shows step-by-step application status",
+    "Document upload UI is present in service application flow",
+    "Both modules use premium design system consistently"
+  ],
+  "verification": [
+    "Verify all compliance and service module files exist",
+    "Verify calendar widget uses color-coded indicators",
+    "Verify service repository has mock data for all required service types"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

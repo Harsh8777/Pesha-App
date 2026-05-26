@@ -1,0 +1,7 @@
+{
+  "task_id": "task-pesha-compliance-app",
+  "task_description": "Build a complete world-class responsive Flutter application for Pesha - a Compliance Operating System for startups and businesses. Premium fintech-grade design with matte black, warm beige, soft gold accents. Includes Auth, Dashboard, Compliance Calendar, Service Marketplace, Document Vault, RM Chat, Billing, Admin Dashboard, and AI Assistant modules.",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005", "FEAT-006"],
+  "blocked_reason": null
+}

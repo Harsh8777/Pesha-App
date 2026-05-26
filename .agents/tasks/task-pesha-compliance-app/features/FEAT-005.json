@@ -1,0 +1,50 @@
+{
+  "id": "FEAT-005",
+  "type": "feat",
+  "description": "Build the Document Vault (upload, categorize, search, preview, expiry reminders), Relationship Manager Chat (real-time chat UI, tickets, file sharing), and Subscription/Billing module (plans, invoices, payment history).",
+  "status": "pending",
+  "steps": [
+    "Create lib/features/documents/presentation/screens/document_vault_screen.dart - main vault with grid/list toggle, search bar, category tabs, upload FAB",
+    "Create lib/features/documents/presentation/screens/document_preview_screen.dart - document preview with metadata, download, share actions",
+    "Create lib/features/documents/presentation/widgets/document_grid_item.dart - document thumbnail card with type icon, name, date, expiry indicator",
+    "Create lib/features/documents/presentation/widgets/document_upload_sheet.dart - bottom sheet with drag-and-drop area, file picker, category selector, tags input",
+    "Create lib/features/documents/presentation/widgets/document_filter_bar.dart - filter by category (Legal, Tax, Identity, Certificates), tags, expiry status",
+    "Create lib/features/documents/presentation/widgets/expiry_reminder_card.dart - alert card for documents nearing expiry",
+    "Create lib/features/documents/data/repositories/document_repository.dart - document data repository with mock documents",
+    "Create lib/features/documents/domain/providers/document_providers.dart - Riverpod providers for document state, search, filters",
+    "Create lib/features/chat/presentation/screens/chat_list_screen.dart - list of chat conversations with RM, support categories",
+    "Create lib/features/chat/presentation/screens/chat_screen.dart - real-time chat UI with message bubbles, timestamps, read receipts, file attachment",
+    "Create lib/features/chat/presentation/widgets/message_bubble.dart - styled message bubble (sent/received) with status indicators",
+    "Create lib/features/chat/presentation/widgets/chat_input_bar.dart - text input with attach file, send button, typing indicator",
+    "Create lib/features/chat/presentation/widgets/ticket_card.dart - support ticket card with status, priority, assigned to",
+    "Create lib/features/chat/presentation/screens/ticket_list_screen.dart - list of support tickets with filters",
+    "Create lib/features/chat/data/repositories/chat_repository.dart - chat data repository with mock messages",
+    "Create lib/features/chat/domain/providers/chat_providers.dart - Riverpod providers for chat state",
+    "Create lib/features/billing/presentation/screens/subscription_screen.dart - current plan, upgrade options, plan comparison",
+    "Create lib/features/billing/presentation/screens/invoice_list_screen.dart - invoice history with download, filter by date/status",
+    "Create lib/features/billing/presentation/screens/invoice_detail_screen.dart - detailed invoice view with line items, GST breakdown, download PDF",
+    "Create lib/features/billing/presentation/widgets/plan_card.dart - subscription plan card with features list, price, CTA",
+    "Create lib/features/billing/presentation/widgets/payment_history_item.dart - payment record with date, amount, method, status",
+    "Create lib/features/billing/presentation/widgets/renewal_reminder_card.dart - upcoming renewal alert",
+    "Create lib/features/billing/data/repositories/billing_repository.dart - billing data repository with mock plans and invoices",
+    "Create lib/features/billing/domain/providers/billing_providers.dart - Riverpod providers for billing state"
+  ],
+  "acceptance_criteria": [
+    "Document vault displays grid/list of documents with proper categorization",
+    "Upload sheet provides file picker with category and tag assignment",
+    "Document search and filter work across categories and tags",
+    "Chat UI has proper message bubbles with sent/received styling",
+    "Chat input bar supports text and file attachment",
+    "Support ticket system shows tickets with status and priority",
+    "Subscription screen shows plan comparison with feature highlights",
+    "Invoice list with downloadable invoices and GST breakdown",
+    "All modules use the premium design system consistently"
+  ],
+  "verification": [
+    "Verify all document, chat, and billing module files exist",
+    "Verify chat UI follows modern messaging app patterns",
+    "Verify billing has mock subscription plans with pricing data"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

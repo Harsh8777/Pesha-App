@@ -1,0 +1,23 @@
+{
+  "project_type": "Flutter cross-platform application (Android, iOS, Web, Tablet)",
+  "language": "Dart",
+  "build_system": "Flutter with pubspec.yaml - NOTE: No Flutter SDK available in sandbox, all files generated as source code only",
+  "test_framework": "Flutter test framework (widget tests, unit tests) - cannot run in sandbox",
+  "build_command": "N/A - no Flutter SDK available, code generation only",
+  "test_command": "N/A - no Flutter SDK available, code generation only",
+  "verification_instructions": "Verify file structure completeness, Dart syntax correctness via static analysis patterns, and architectural consistency",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "Clone repo, install Flutter SDK 3.x, run flutter pub get, then flutter run",
+  "environment_constraints": "INTEGRATIONS_ONLY network mode. No Flutter SDK installed. Cannot run pub get, flutter build, or any network calls. All code must be generated as source files directly.",
+  "contribution_requirements": "N/A - greenfield project",
+  "key_patterns": "Clean Architecture with Riverpod state management, GoRouter navigation, Repository pattern, SOLID principles, responsive design with mobile/tablet/desktop breakpoints",
+  "relevant_files": [
+    "pubspec.yaml",
+    "lib/main.dart",
+    "lib/app.dart",
+    "lib/core/",
+    "lib/features/",
+    "lib/shared/"
+  ],
+  "directory_structure": "lib/core/ (theme, routing, constants, utils), lib/features/ (auth, dashboard, compliance, services, documents, chat, billing, admin), lib/shared/ (widgets, models, providers)"
+}

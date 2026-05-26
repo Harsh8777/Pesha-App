@@ -1,0 +1,40 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Build the Founder Dashboard with KPI cards, compliance overview, business health score, upcoming tasks, recent activities, relationship manager card, and responsive layouts for mobile/tablet/desktop.",
+  "status": "pending",
+  "steps": [
+    "Create lib/features/dashboard/presentation/screens/dashboard_screen.dart - main dashboard with responsive grid layout (single column mobile, 2-col tablet, 3-col desktop)",
+    "Create lib/features/dashboard/presentation/widgets/welcome_header.dart - personalized greeting with company name, notification bell, avatar",
+    "Create lib/features/dashboard/presentation/widgets/business_health_card.dart - circular progress indicator with health score (0-100), color-coded",
+    "Create lib/features/dashboard/presentation/widgets/compliance_overview_card.dart - upcoming GST, ROC, IT filings with due dates and status",
+    "Create lib/features/dashboard/presentation/widgets/kpi_grid.dart - grid of KPI cards (pending filings, documents needed, active services, overdue items)",
+    "Create lib/features/dashboard/presentation/widgets/upcoming_tasks_list.dart - prioritized task list with due dates, category icons, urgency colors",
+    "Create lib/features/dashboard/presentation/widgets/recent_activity_timeline.dart - timeline of recent actions (filings submitted, documents uploaded, payments made)",
+    "Create lib/features/dashboard/presentation/widgets/relationship_manager_card.dart - RM name, photo placeholder, quick contact actions (call, chat, email)",
+    "Create lib/features/dashboard/presentation/widgets/quick_actions_fab.dart - floating action button with expandable menu (upload doc, request service, chat)",
+    "Create lib/features/dashboard/presentation/widgets/invoice_summary_card.dart - recent invoices with amount, status, download action",
+    "Create lib/features/dashboard/presentation/widgets/service_status_card.dart - active services with progress indicators",
+    "Create lib/features/dashboard/presentation/widgets/notification_panel.dart - slide-out notification panel",
+    "Create lib/features/dashboard/data/repositories/dashboard_repository.dart - dashboard data repository with mock data",
+    "Create lib/features/dashboard/domain/providers/dashboard_providers.dart - Riverpod providers for dashboard state",
+    "Create lib/features/dashboard/domain/models/dashboard_models.dart - dashboard-specific data models (health score, activity, task)"
+  ],
+  "acceptance_criteria": [
+    "Dashboard renders responsive grid layout adapting to mobile/tablet/desktop",
+    "Business health score shows animated circular progress",
+    "KPI cards display with proper icons, values, and trend indicators",
+    "Timeline widget shows chronological activity items",
+    "Quick actions FAB expands with animation",
+    "All widgets use the premium design system (soft shadows, gold accents, proper spacing)",
+    "Mock data populates all widgets for development preview",
+    "Skeleton loaders show during data loading states"
+  ],
+  "verification": [
+    "Verify all dashboard files exist with proper widget hierarchy",
+    "Verify responsive breakpoints are applied in the layout",
+    "Verify providers supply mock data to widgets"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

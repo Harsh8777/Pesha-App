@@ -9,7 +9,27 @@ import '../../features/admin/presentation/screens/notification_management_screen
 import '../../features/admin/presentation/screens/staff_management_screen.dart';
 import '../../features/admin/presentation/screens/user_management_screen.dart';
 import '../../features/ai_assistant/presentation/screens/ai_assistant_screen.dart';
+import '../../features/auth/presentation/screens/business_setup_screen.dart';
+import '../../features/auth/presentation/screens/forgot_password_screen.dart';
+import '../../features/auth/presentation/screens/login_screen.dart';
+import '../../features/auth/presentation/screens/onboarding_screen.dart';
+import '../../features/auth/presentation/screens/otp_verification_screen.dart';
+import '../../features/auth/presentation/screens/register_screen.dart';
+import '../../features/auth/presentation/screens/splash_screen.dart';
+import '../../features/billing/presentation/screens/invoice_detail_screen.dart';
+import '../../features/billing/presentation/screens/invoice_list_screen.dart';
+import '../../features/billing/presentation/screens/subscription_screen.dart';
+import '../../features/chat/presentation/screens/chat_list_screen.dart';
+import '../../features/chat/presentation/screens/chat_screen.dart';
+import '../../features/chat/presentation/screens/ticket_list_screen.dart';
+import '../../features/compliance/presentation/screens/compliance_calendar_screen.dart';
+import '../../features/compliance/presentation/screens/compliance_detail_screen.dart';
 import '../../features/dashboard/presentation/screens/dashboard_screen.dart';
+import '../../features/documents/presentation/screens/document_preview_screen.dart';
+import '../../features/documents/presentation/screens/document_vault_screen.dart';
+import '../../features/services/presentation/screens/service_application_screen.dart';
+import '../../features/services/presentation/screens/service_detail_screen.dart';
+import '../../features/services/presentation/screens/service_marketplace_screen.dart';
 import '../../shared/providers/auth_provider.dart';
 import 'route_names.dart';
 
@@ -35,7 +55,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final isAuthRoute = state.matchedLocation == RouteNames.loginPath ||
           state.matchedLocation == RouteNames.registerPath ||
           state.matchedLocation == RouteNames.forgotPasswordPath ||
-          state.matchedLocation == RouteNames.onboardingPath;
+          state.matchedLocation == RouteNames.onboardingPath ||
+          state.matchedLocation == RouteNames.otpPath ||
+          state.matchedLocation == RouteNames.businessSetupPath ||
+          state.matchedLocation == RouteNames.splashPath;
 
       // If not authenticated and not on auth route, redirect to login
       if (!isAuthenticated && !isAuthRoute) {
@@ -52,27 +75,41 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       // ─── Auth Routes (no shell) ─────────────────────────────────────────
       GoRoute(
+        path: RouteNames.splashPath,
+        name: RouteNames.splash,
+        builder: (context, state) => const SplashScreen(),
+      ),
+      GoRoute(
         path: RouteNames.loginPath,
         name: RouteNames.login,
-        builder: (context, state) => const _PlaceholderPage(title: 'Login'),
+        builder: (context, state) => const LoginScreen(),
       ),
       GoRoute(
         path: RouteNames.registerPath,
         name: RouteNames.register,
-        builder: (context, state) =>
-            const _PlaceholderPage(title: 'Register'),
+        builder: (context, state) => const RegisterScreen(),
       ),
       GoRoute(
         path: RouteNames.forgotPasswordPath,
         name: RouteNames.forgotPassword,
-        builder: (context, state) =>
-            const _PlaceholderPage(title: 'Forgot Password'),
+        builder: (context, state) => const ForgotPasswordScreen(),
       ),
       GoRoute(
         path: RouteNames.onboardingPath,
         name: RouteNames.onboarding,
-        builder: (context, state) =>
-            const _PlaceholderPage(title: 'Onboarding'),
+        builder: (context, state) => const OnboardingScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.otpPath,
+        name: RouteNames.otp,
+        builder: (context, state) => OtpVerificationScreen(
+          phoneOrEmail: state.uri.queryParameters['contact'],
+        ),
+      ),
+      GoRoute(
+        path: RouteNames.businessSetupPath,
+        name: RouteNames.businessSetup,
+        builder: (context, state) => const BusinessSetupScreen(),
       ),
 
       // ─── Main Shell (authenticated routes) ──────────────────────────────
@@ -84,22 +121,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: RouteNames.dashboardPath,
             name: RouteNames.dashboard,
-            builder: (context, state) =>
-                const DashboardScreen(),
+            builder: (context, state) => const DashboardScreen(),
           ),
 
           // Compliance
           GoRoute(
             path: RouteNames.compliancePath,
             name: RouteNames.compliance,
-            builder: (context, state) =>
-                const _PlaceholderPage(title: 'Compliance'),
+            builder: (context, state) => const ComplianceCalendarScreen(),
             routes: [
               GoRoute(
                 path: RouteNames.complianceDetailPath,
                 name: RouteNames.complianceDetail,
-                builder: (context, state) => _PlaceholderPage(
-                  title: 'Compliance Detail: ${state.pathParameters['id']}',
+                builder: (context, state) => ComplianceDetailScreen(
+                  complianceId: state.pathParameters['id'] ?? '',
                 ),
               ),
               GoRoute(
@@ -116,21 +151,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: RouteNames.servicesPath,
             name: RouteNames.services,
-            builder: (context, state) =>
-                const _PlaceholderPage(title: 'Services'),
+            builder: (context, state) => const ServiceMarketplaceScreen(),
             routes: [
               GoRoute(
                 path: RouteNames.serviceDetailPath,
                 name: RouteNames.serviceDetail,
-                builder: (context, state) => _PlaceholderPage(
-                  title: 'Service: ${state.pathParameters['id']}',
+                builder: (context, state) => ServiceDetailScreen(
+                  serviceId: state.pathParameters['id'] ?? '',
                 ),
               ),
               GoRoute(
                 path: RouteNames.serviceRequestPath,
                 name: RouteNames.serviceRequest,
-                builder: (context, state) => _PlaceholderPage(
-                  title: 'Request Service: ${state.pathParameters['id']}',
+                builder: (context, state) => ServiceApplicationScreen(
+                  serviceId: state.pathParameters['id'] ?? '',
                 ),
               ),
             ],
@@ -140,14 +174,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: RouteNames.documentsPath,
             name: RouteNames.documents,
-            builder: (context, state) =>
-                const _PlaceholderPage(title: 'Documents'),
+            builder: (context, state) => const DocumentVaultScreen(),
             routes: [
               GoRoute(
                 path: RouteNames.documentDetailPath,
                 name: RouteNames.documentDetail,
-                builder: (context, state) => _PlaceholderPage(
-                  title: 'Document: ${state.pathParameters['id']}',
+                builder: (context, state) => DocumentPreviewScreen(
+                  documentId: state.pathParameters['id'] ?? '',
                 ),
               ),
               GoRoute(
@@ -163,15 +196,19 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: RouteNames.chatPath,
             name: RouteNames.chat,
-            builder: (context, state) =>
-                const _PlaceholderPage(title: 'Chat'),
+            builder: (context, state) => const ChatListScreen(),
             routes: [
               GoRoute(
                 path: RouteNames.chatConversationPath,
                 name: RouteNames.chatConversation,
-                builder: (context, state) => _PlaceholderPage(
-                  title: 'Conversation: ${state.pathParameters['id']}',
+                builder: (context, state) => ChatScreen(
+                  conversationId: state.pathParameters['id'] ?? '',
                 ),
+              ),
+              GoRoute(
+                path: RouteNames.chatTicketsPath,
+                name: RouteNames.chatTickets,
+                builder: (context, state) => const TicketListScreen(),
               ),
             ],
           ),
@@ -180,14 +217,19 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: RouteNames.billingPath,
             name: RouteNames.billing,
-            builder: (context, state) =>
-                const _PlaceholderPage(title: 'Billing'),
+            builder: (context, state) => const SubscriptionScreen(),
             routes: [
               GoRoute(
                 path: RouteNames.billingHistoryPath,
                 name: RouteNames.billingHistory,
-                builder: (context, state) =>
-                    const _PlaceholderPage(title: 'Billing History'),
+                builder: (context, state) => const InvoiceListScreen(),
+              ),
+              GoRoute(
+                path: RouteNames.billingInvoiceDetailPath,
+                name: RouteNames.billingInvoiceDetail,
+                builder: (context, state) => InvoiceDetailScreen(
+                  invoiceId: state.pathParameters['id'] ?? '',
+                ),
               ),
               GoRoute(
                 path: RouteNames.billingPlanPath,
@@ -202,32 +244,27 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: RouteNames.adminPath,
             name: RouteNames.admin,
-            builder: (context, state) =>
-                const AdminDashboardScreen(),
+            builder: (context, state) => const AdminDashboardScreen(),
             routes: [
               GoRoute(
                 path: RouteNames.adminUsersPath,
                 name: RouteNames.adminUsers,
-                builder: (context, state) =>
-                    const UserManagementScreen(),
+                builder: (context, state) => const UserManagementScreen(),
               ),
               GoRoute(
                 path: RouteNames.adminFilingsPath,
                 name: RouteNames.adminFilings,
-                builder: (context, state) =>
-                    const FilingManagementScreen(),
+                builder: (context, state) => const FilingManagementScreen(),
               ),
               GoRoute(
                 path: RouteNames.adminStaffPath,
                 name: RouteNames.adminStaff,
-                builder: (context, state) =>
-                    const StaffManagementScreen(),
+                builder: (context, state) => const StaffManagementScreen(),
               ),
               GoRoute(
                 path: RouteNames.adminAnalyticsPath,
                 name: RouteNames.adminAnalytics,
-                builder: (context, state) =>
-                    const AnalyticsScreen(),
+                builder: (context, state) => const AnalyticsScreen(),
               ),
               GoRoute(
                 path: RouteNames.adminNotificationsPath,
@@ -248,8 +285,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: RouteNames.aiAssistantPath,
             name: RouteNames.aiAssistant,
-            builder: (context, state) =>
-                const AiAssistantScreen(),
+            builder: (context, state) => const AiAssistantScreen(),
           ),
 
           // Profile
@@ -289,7 +325,8 @@ class _ShellScaffold extends StatelessWidget {
   }
 }
 
-/// Placeholder page widget used until feature modules are implemented.
+/// Placeholder page widget used for routes without dedicated screens yet
+/// (profile, settings, admin settings, compliance checklist, document upload).
 class _PlaceholderPage extends StatelessWidget {
   const _PlaceholderPage({required this.title});
 

@@ -17,6 +17,15 @@ abstract final class RouteNames {
   static const String onboarding = 'onboarding';
   static const String onboardingPath = '/onboarding';
 
+  static const String otp = 'otp';
+  static const String otpPath = '/otp';
+
+  static const String businessSetup = 'business-setup';
+  static const String businessSetupPath = '/business-setup';
+
+  static const String splash = 'splash';
+  static const String splashPath = '/splash';
+
   // ─── Main Shell Routes ──────────────────────────────────────────────────────
 
   static const String shell = 'shell';
@@ -68,6 +77,9 @@ abstract final class RouteNames {
   static const String chatConversation = 'chat-conversation';
   static const String chatConversationPath = 'conversation/:id';
 
+  static const String chatTickets = 'chat-tickets';
+  static const String chatTicketsPath = 'tickets';
+
   // ─── Billing ────────────────────────────────────────────────────────────────
 
   static const String billing = 'billing';
@@ -78,6 +90,9 @@ abstract final class RouteNames {
 
   static const String billingPlan = 'billing-plan';
   static const String billingPlanPath = 'plan';
+
+  static const String billingInvoiceDetail = 'billing-invoice-detail';
+  static const String billingInvoiceDetailPath = 'invoices/:id';
 
   // ─── Admin ──────────────────────────────────────────────────────────────────
 

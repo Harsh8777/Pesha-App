@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Build the Authentication module with OTP login, Google login, email login, forgot password, and premium onboarding flow. Includes all screens, state management, and animations.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create lib/features/auth/presentation/screens/splash_screen.dart - animated logo splash with fade transition",
     "Create lib/features/auth/presentation/screens/onboarding_screen.dart - 3-step premium onboarding with page indicator, illustrations placeholder, smooth transitions",

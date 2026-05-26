@@ -2,7 +2,7 @@
   "id": "FEAT-004",
   "type": "feat",
   "description": "Build the Compliance Calendar module with calendar view, list view, filters, priority colors, smart alerts, and the Service Marketplace with service cards, pricing, progress tracker, and document upload UI.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create lib/features/compliance/presentation/screens/compliance_calendar_screen.dart - main screen with toggle between calendar and list views, filter chips",
     "Create lib/features/compliance/presentation/widgets/calendar_view.dart - monthly calendar with colored dots for compliance due dates (red=overdue, amber=upcoming, green=completed)",

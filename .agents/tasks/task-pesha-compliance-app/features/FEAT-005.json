@@ -2,7 +2,7 @@
   "id": "FEAT-005",
   "type": "feat",
   "description": "Build the Document Vault (upload, categorize, search, preview, expiry reminders), Relationship Manager Chat (real-time chat UI, tickets, file sharing), and Subscription/Billing module (plans, invoices, payment history).",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create lib/features/documents/presentation/screens/document_vault_screen.dart - main vault with grid/list toggle, search bar, category tabs, upload FAB",
     "Create lib/features/documents/presentation/screens/document_preview_screen.dart - document preview with metadata, download, share actions",

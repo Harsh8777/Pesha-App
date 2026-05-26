@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/dashboard/presentation/screens/dashboard_screen.dart';
 import '../../shared/providers/auth_provider.dart';
 import 'route_names.dart';
 
@@ -77,7 +78,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: RouteNames.dashboardPath,
             name: RouteNames.dashboard,
             builder: (context, state) =>
-                const _PlaceholderPage(title: 'Dashboard'),
+                const DashboardScreen(),
           ),
 
           // Compliance

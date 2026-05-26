@@ -2,7 +2,7 @@
   "id": "FEAT-003",
   "type": "feat",
   "description": "Build the Founder Dashboard with KPI cards, compliance overview, business health score, upcoming tasks, recent activities, relationship manager card, and responsive layouts for mobile/tablet/desktop.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create lib/features/dashboard/presentation/screens/dashboard_screen.dart - main dashboard with responsive grid layout (single column mobile, 2-col tablet, 3-col desktop)",
     "Create lib/features/dashboard/presentation/widgets/welcome_header.dart - personalized greeting with company name, notification bell, avatar",

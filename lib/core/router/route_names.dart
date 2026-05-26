@@ -87,6 +87,18 @@ abstract final class RouteNames {
   static const String adminUsers = 'admin-users';
   static const String adminUsersPath = 'users';
 
+  static const String adminFilings = 'admin-filings';
+  static const String adminFilingsPath = 'filings';
+
+  static const String adminStaff = 'admin-staff';
+  static const String adminStaffPath = 'staff';
+
+  static const String adminAnalytics = 'admin-analytics';
+  static const String adminAnalyticsPath = 'analytics';
+
+  static const String adminNotifications = 'admin-notifications';
+  static const String adminNotificationsPath = 'notifications';
+
   static const String adminSettings = 'admin-settings';
   static const String adminSettingsPath = 'settings';
 

@@ -2,6 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/admin/presentation/screens/admin_dashboard_screen.dart';
+import '../../features/admin/presentation/screens/analytics_screen.dart';
+import '../../features/admin/presentation/screens/filing_management_screen.dart';
+import '../../features/admin/presentation/screens/notification_management_screen.dart';
+import '../../features/admin/presentation/screens/staff_management_screen.dart';
+import '../../features/admin/presentation/screens/user_management_screen.dart';
+import '../../features/ai_assistant/presentation/screens/ai_assistant_screen.dart';
 import '../../features/dashboard/presentation/screens/dashboard_screen.dart';
 import '../../shared/providers/auth_provider.dart';
 import 'route_names.dart';
@@ -196,13 +203,37 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: RouteNames.adminPath,
             name: RouteNames.admin,
             builder: (context, state) =>
-                const _PlaceholderPage(title: 'Admin'),
+                const AdminDashboardScreen(),
             routes: [
               GoRoute(
                 path: RouteNames.adminUsersPath,
                 name: RouteNames.adminUsers,
                 builder: (context, state) =>
-                    const _PlaceholderPage(title: 'User Management'),
+                    const UserManagementScreen(),
+              ),
+              GoRoute(
+                path: RouteNames.adminFilingsPath,
+                name: RouteNames.adminFilings,
+                builder: (context, state) =>
+                    const FilingManagementScreen(),
+              ),
+              GoRoute(
+                path: RouteNames.adminStaffPath,
+                name: RouteNames.adminStaff,
+                builder: (context, state) =>
+                    const StaffManagementScreen(),
+              ),
+              GoRoute(
+                path: RouteNames.adminAnalyticsPath,
+                name: RouteNames.adminAnalytics,
+                builder: (context, state) =>
+                    const AnalyticsScreen(),
+              ),
+              GoRoute(
+                path: RouteNames.adminNotificationsPath,
+                name: RouteNames.adminNotifications,
+                builder: (context, state) =>
+                    const NotificationManagementScreen(),
               ),
               GoRoute(
                 path: RouteNames.adminSettingsPath,
@@ -218,7 +249,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: RouteNames.aiAssistantPath,
             name: RouteNames.aiAssistant,
             builder: (context, state) =>
-                const _PlaceholderPage(title: 'AI Assistant'),
+                const AiAssistantScreen(),
           ),
 
           // Profile

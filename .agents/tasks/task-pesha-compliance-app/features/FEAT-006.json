@@ -2,7 +2,7 @@
   "id": "FEAT-006",
   "type": "feat",
   "description": "Build the Admin Dashboard with user management, filing management, analytics charts, revenue dashboard, lead funnels, staff management, and notification system. Also add AI compliance assistant placeholder and final integration polish.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create lib/features/admin/presentation/screens/admin_dashboard_screen.dart - admin overview with key metrics, charts, quick actions, responsive layout",
     "Create lib/features/admin/presentation/screens/user_management_screen.dart - user list with search, filters, role badges, actions (edit, disable, impersonate)",

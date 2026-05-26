@@ -74,10 +74,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     // Listen for OTP sent state to navigate
     ref.listen<AuthenticationState>(authNotifierProvider, (prev, next) {
       if (next.status == AuthStatus.otpSent) {
-        context.push(
-          '/auth/otp',
-          extra: _emailController.text.trim(),
-        );
+        final contact = Uri.encodeComponent(_emailController.text.trim());
+        context.push('${RouteNames.otpPath}?contact=$contact');
       }
       if (next.status == AuthStatus.authenticated) {
         context.go(RouteNames.dashboardPath);

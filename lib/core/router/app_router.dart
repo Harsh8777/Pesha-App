@@ -31,6 +31,7 @@ import '../../features/services/presentation/screens/service_application_screen.
 import '../../features/services/presentation/screens/service_detail_screen.dart';
 import '../../features/services/presentation/screens/service_marketplace_screen.dart';
 import '../../shared/providers/auth_provider.dart';
+import '../../shared/widgets/pesha_scaffold.dart';
 import 'route_names.dart';
 
 /// Global navigator key for GoRouter.
@@ -115,7 +116,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       // ─── Main Shell (authenticated routes) ──────────────────────────────
       ShellRoute(
         navigatorKey: _shellNavigatorKey,
-        builder: (context, state, child) => _ShellScaffold(child: child),
+        builder: (context, state, child) => PeshaScaffold(child: child),
         routes: [
           // Dashboard
           GoRoute(
@@ -240,10 +241,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             ],
           ),
 
-          // Admin
+          // Admin (role-guarded)
           GoRoute(
             path: RouteNames.adminPath,
             name: RouteNames.admin,
+            redirect: (context, state) {
+              final user = authState.user;
+              if (user == null || !user.isAdmin) {
+                return RouteNames.dashboardPath;
+              }
+              return null;
+            },
             builder: (context, state) => const AdminDashboardScreen(),
             routes: [
               GoRoute(
@@ -311,19 +319,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     ),
   );
 });
-
-/// Temporary shell scaffold placeholder.
-/// This will be replaced by PeshaScaffold in the shared widgets.
-class _ShellScaffold extends StatelessWidget {
-  const _ShellScaffold({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(body: child);
-  }
-}
 
 /// Placeholder page widget used for routes without dedicated screens yet
 /// (profile, settings, admin settings, compliance checklist, document upload).

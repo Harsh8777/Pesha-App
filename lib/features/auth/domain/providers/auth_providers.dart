@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pesha_app/features/auth/data/repositories/auth_repository.dart';
 import 'package:pesha_app/features/auth/domain/models/auth_state.dart';
 import 'package:pesha_app/shared/models/user_model.dart';
+import 'package:pesha_app/shared/providers/auth_provider.dart';
 
 /// Provider for the auth repository instance.
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
@@ -10,10 +11,14 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
 });
 
 /// Provider for the authentication state notifier.
+///
+/// This provider bridges the feature-level auth state with the shared
+/// [authStateProvider] used by the router for auth guards.
 final authNotifierProvider =
     StateNotifierProvider<AuthNotifier, AuthenticationState>((ref) {
   final repository = ref.watch(authRepositoryProvider);
-  return AuthNotifier(repository);
+  final sharedAuthNotifier = ref.read(authStateProvider.notifier);
+  return AuthNotifier(repository, sharedAuthNotifier);
 });
 
 /// Provider for the current onboarding page index.
@@ -41,10 +46,20 @@ final canResendOtpProvider = Provider<bool>((ref) {
 ///
 /// Handles login, registration, OTP verification, password reset,
 /// and business setup through the [AuthRepository].
+/// Bridges with the shared [AuthStateNotifier] so the router's auth
+/// guard is updated on successful authentication.
 class AuthNotifier extends StateNotifier<AuthenticationState> {
-  AuthNotifier(this._repository) : super(const AuthenticationState.initial());
+  AuthNotifier(this._repository, this._sharedAuthNotifier)
+      : super(const AuthenticationState.initial());
 
   final AuthRepository _repository;
+  final AuthStateNotifier _sharedAuthNotifier;
+
+  /// Syncs the authenticated user to the shared auth state provider
+  /// so the router guard recognizes the user as authenticated.
+  void _syncToSharedAuth(UserModel user) {
+    _sharedAuthNotifier.setAuthenticated(user);
+  }
 
   /// Signs in with email and password.
   Future<void> signInWithEmail({
@@ -58,6 +73,7 @@ class AuthNotifier extends StateNotifier<AuthenticationState> {
         email: email,
         password: password,
       );
+      _syncToSharedAuth(user);
       state = AuthenticationState.authenticated(user: user);
     } on AuthException catch (e) {
       state = AuthenticationState.error(message: e.message);
@@ -93,6 +109,7 @@ class AuthNotifier extends StateNotifier<AuthenticationState> {
 
     try {
       final user = await _repository.verifyOtp(phone: phone, otp: otp);
+      _syncToSharedAuth(user);
       state = AuthenticationState.authenticated(user: user);
     } on AuthException catch (e) {
       state = AuthenticationState.error(message: e.message);
@@ -109,6 +126,7 @@ class AuthNotifier extends StateNotifier<AuthenticationState> {
 
     try {
       final user = await _repository.signInWithGoogle();
+      _syncToSharedAuth(user);
       state = AuthenticationState.authenticated(user: user);
     } on AuthException catch (e) {
       state = AuthenticationState.error(message: e.message);
@@ -139,6 +157,7 @@ class AuthNotifier extends StateNotifier<AuthenticationState> {
         phone: phone,
         businessType: businessType,
       );
+      _syncToSharedAuth(user);
       state = AuthenticationState.authenticated(user: user);
     } on AuthException catch (e) {
       state = AuthenticationState.error(message: e.message);
@@ -169,6 +188,7 @@ class AuthNotifier extends StateNotifier<AuthenticationState> {
   Future<void> signOut() async {
     state = const AuthenticationState.loading();
     await _repository.signOut();
+    _sharedAuthNotifier.clearAuthentication();
     state = const AuthenticationState.unauthenticated();
   }
 

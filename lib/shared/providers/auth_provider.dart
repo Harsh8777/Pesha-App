@@ -55,6 +55,18 @@ class AuthStateNotifier extends StateNotifier<AuthState> {
     state = const AuthState.unauthenticated();
   }
 
+  /// Sets the authentication state to authenticated with the given user.
+  /// Called by the feature-level auth notifier to bridge state.
+  void setAuthenticated(UserModel user) {
+    state = AuthState.authenticated(user: user);
+  }
+
+  /// Clears the authentication state back to unauthenticated.
+  /// Called by the feature-level auth notifier on sign out.
+  void clearAuthentication() {
+    state = const AuthState.unauthenticated();
+  }
+
   /// Updates the current user data.
   void updateUser(UserModel user) {
     if (state.isAuthenticated) {
